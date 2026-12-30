@@ -1,5 +1,7 @@
 package com.readingtracker.controller;
 
+import com.readingtracker.model.ReadingHistory;
+import com.readingtracker.model.ReviewNote;
 import com.readingtracker.model.Title;
 import com.readingtracker.service.TitleService;
 import jakarta.validation.Valid;
@@ -60,6 +62,42 @@ public class TitleController {
         }
 
         return ResponseEntity.ok(titleService.updateProgress(id, volume, chapter, status));
+    }
+
+    @PostMapping("/{id}/progress/increment")
+    public ResponseEntity<Title> increment(
+            @PathVariable Long id,
+            @RequestBody(required = false) Map<String, Object> body) {
+        int delta = 1;
+        if (body != null && body.get("delta") != null) {
+            delta = ((Number) body.get("delta")).intValue();
+        }
+        return ResponseEntity.ok(titleService.incrementChapter(id, delta));
+    }
+
+    @GetMapping("/{id}/history")
+    public List<ReadingHistory> getHistory(@PathVariable Long id) {
+        return titleService.getHistory(id);
+    }
+
+    @GetMapping("/{id}/notes")
+    public List<ReviewNote> getNotes(@PathVariable Long id) {
+        return titleService.getNotes(id);
+    }
+
+    @PostMapping("/{id}/notes")
+    public ResponseEntity<ReviewNote> addNote(@PathVariable Long id, @RequestBody Map<String, String> body) {
+        String content = body.getOrDefault("content", "").trim();
+        if (content.isEmpty()) {
+            return ResponseEntity.badRequest().build();
+        }
+        return ResponseEntity.status(HttpStatus.CREATED).body(titleService.addNote(id, content));
+    }
+
+    @DeleteMapping("/notes/{noteId}")
+    public ResponseEntity<Void> deleteNote(@PathVariable Long noteId) {
+        titleService.deleteNote(noteId);
+        return ResponseEntity.noContent().build();
     }
 
     @DeleteMapping("/{id}")

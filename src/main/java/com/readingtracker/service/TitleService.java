@@ -1,8 +1,10 @@
 package com.readingtracker.service;
 
 import com.readingtracker.model.ReadingHistory;
+import com.readingtracker.model.ReviewNote;
 import com.readingtracker.model.Title;
 import com.readingtracker.repository.ReadingHistoryRepository;
+import com.readingtracker.repository.ReviewNoteRepository;
 import com.readingtracker.repository.TitleRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -15,10 +17,14 @@ public class TitleService {
 
     private final TitleRepository titleRepository;
     private final ReadingHistoryRepository historyRepository;
+    private final ReviewNoteRepository reviewNoteRepository;
 
-    public TitleService(TitleRepository titleRepository, ReadingHistoryRepository historyRepository) {
+    public TitleService(TitleRepository titleRepository,
+                        ReadingHistoryRepository historyRepository,
+                        ReviewNoteRepository reviewNoteRepository) {
         this.titleRepository = titleRepository;
         this.historyRepository = historyRepository;
+        this.reviewNoteRepository = reviewNoteRepository;
     }
 
     public List<Title> getAllTitles() {
@@ -86,8 +92,43 @@ public class TitleService {
         return saved;
     }
 
+    /**
+     * Быстрое увеличение прогресса на указанное число глав (по умолчанию +1).
+     */
+    @Transactional
+    public Title incrementChapter(Long id, int delta) {
+        Title title = titleRepository.findById(id)
+                .orElseThrow(() -> new IllegalArgumentException("Тайтл с ID " + id + " не найден"));
+
+        int current = title.getCurrentChapter() != null ? title.getCurrentChapter() : 0;
+        int next = Math.max(0, current + delta);
+        return updateProgress(id, title.getCurrentVolume(), next, null);
+    }
+
+    public List<ReadingHistory> getHistory(Long titleId) {
+        return historyRepository.findByTitleIdOrderByRecordedAtDesc(titleId);
+    }
+
+    public List<ReviewNote> getNotes(Long titleId) {
+        return reviewNoteRepository.findByTitleIdOrderByCreatedAtDesc(titleId);
+    }
+
+    @Transactional
+    public ReviewNote addNote(Long titleId, String content) {
+        Title title = titleRepository.findById(titleId)
+                .orElseThrow(() -> new IllegalArgumentException("Тайтл с ID " + titleId + " не найден"));
+        return reviewNoteRepository.save(new ReviewNote(title, content));
+    }
+
+    @Transactional
+    public void deleteNote(Long noteId) {
+        reviewNoteRepository.deleteById(noteId);
+    }
+
     @Transactional
     public void deleteTitle(Long id) {
+        historyRepository.deleteByTitleId(id);
+        reviewNoteRepository.deleteByTitleId(id);
         titleRepository.deleteById(id);
     }
 }

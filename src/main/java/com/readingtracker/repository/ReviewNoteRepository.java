@@ -9,4 +9,5 @@ import java.util.List;
 @Repository
 public interface ReviewNoteRepository extends JpaRepository<ReviewNote, Long> {
     List<ReviewNote> findByTitleIdOrderByCreatedAtDesc(Long titleId);
+    void deleteByTitleId(Long titleId);
 }
