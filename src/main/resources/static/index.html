@@ -7,30 +7,165 @@
     <link rel="stylesheet" href="/css/style.css">
 </head>
 <body>
-    <header class="header">
-        <div class="container">
+<header class="header">
+    <div class="container header-inner">
+        <div>
             <h1>Reading Tracker</h1>
             <p class="subtitle">Система учёта и трекинга прогресса чтения веб-новелл и манги</p>
         </div>
-    </header>
+        <div class="header-right">
+            <span id="server-status" class="status-badge">Проверка API...</span>
+        </div>
+    </div>
+</header>
 
-    <main class="container">
-        <section class="card">
-            <h2>Статус веб-сервиса</h2>
-            <p id="server-status" class="status-badge">Проверка подключения к API...</p>
-        </section>
+<main class="container">
+    <nav class="tabs">
+        <button class="tab active" data-tab="library">Библиотека</button>
+        <button class="tab" data-tab="analytics">Аналитика</button>
+    </nav>
 
-        <section class="card">
-            <h2>План модулей системы</h2>
-            <ul class="module-list">
-                <li>Личная библиотека тайтлов (название, автор, жанр, ссылка)</li>
-                <li>Трекинг прогресса (том, глава, процент) и статусы чтения</li>
-                <li>История прогресса по датам, заметки и подборки</li>
-                <li>Аналитика: графики по месяцам, жанрам и прогноз дочитывания</li>
-            </ul>
-        </section>
-    </main>
+    <!-- ====== ВКЛАДКА БИБЛИОТЕКА ====== -->
+    <section id="tab-library" class="tab-content active">
+        <div class="toolbar">
+            <div class="filters" id="status-filters">
+                <button class="filter-btn active" data-status="">Все</button>
+                <button class="filter-btn" data-status="READING">Читаю</button>
+                <button class="filter-btn" data-status="COMPLETED">Завершено</button>
+                <button class="filter-btn" data-status="ON_HOLD">Отложено</button>
+                <button class="filter-btn" data-status="DROPPED">Брошено</button>
+            </div>
+            <button class="btn primary" id="btn-open-add">+ Добавить тайтл</button>
+        </div>
 
-    <script src="/js/app.js"></script>
+        <div id="titles-list" class="titles-grid"></div>
+        <p id="empty-message" class="empty hidden">В библиотеке пока нет произведений. Добавьте первый тайтл!</p>
+    </section>
+
+    <!-- ====== ВКЛАДКА АНАЛИТИКА ====== -->
+    <section id="tab-analytics" class="tab-content">
+        <div class="stats-cards" id="summary-cards"></div>
+
+        <div class="analytics-grid">
+            <div class="card">
+                <h2>Активность чтения по месяцам</h2>
+                <p class="hint">Количество прочитанных глав за каждый месяц (последние 12 мес.)</p>
+                <div id="monthly-chart" class="bar-chart"></div>
+            </div>
+
+            <div class="card">
+                <h2>Распределение по жанрам</h2>
+                <p class="hint">Прочитанные главы и число тайтлов по жанрам</p>
+                <div id="genre-chart" class="genre-list"></div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>Средняя скорость чтения и прогноз дочитывания</h2>
+            <p class="hint" id="speed-summary">—</p>
+            <div class="table-wrap">
+                <table class="table">
+                    <thead>
+                    <tr>
+                        <th>Произведение</th>
+                        <th>Прочитано</th>
+                        <th>Осталось</th>
+                        <th>Скорость (глав/день)</th>
+                        <th>Прогноз</th>
+                    </tr>
+                    </thead>
+                    <tbody id="forecast-body"></tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+</main>
+
+<!-- ====== МОДАЛЬНОЕ ОКНО: ДОБАВИТЬ / РЕДАКТИРОВАТЬ ====== -->
+<div class="modal hidden" id="modal-title">
+    <div class="modal-backdrop"></div>
+    <div class="modal-box">
+        <h2 id="modal-title-heading">Новый тайтл</h2>
+        <form id="title-form">
+            <input type="hidden" id="field-id">
+            <label>Название *
+                <input type="text" id="field-name" required placeholder="Например: Поднятие уровня в одиночку">
+            </label>
+            <div class="form-row">
+                <label>Автор
+                    <input type="text" id="field-author" placeholder="Автор">
+                </label>
+                <label>Тип
+                    <select id="field-type">
+                        <option value="MANGA">Манга</option>
+                        <option value="NOVEL">Веб-новелла</option>
+                        <option value="MANHWA">Манхва</option>
+                        <option value="MANHUA">Маньхуа</option>
+                    </select>
+                </label>
+            </div>
+            <div class="form-row">
+                <label>Жанр
+                    <input type="text" id="field-genre" placeholder="Фэнтези, экшен...">
+                </label>
+                <label>Всего глав
+                    <input type="number" id="field-total" min="0" value="0">
+                </label>
+            </div>
+            <div class="form-row">
+                <label>Текущая глава
+                    <input type="number" id="field-chapter" min="0" value="0">
+                </label>
+                <label>Оценка (1–10)
+                    <input type="number" id="field-rating" min="0" max="10" value="0">
+                </label>
+            </div>
+            <div class="form-row">
+                <label>Статус
+                    <select id="field-status">
+                        <option value="READING">Читаю</option>
+                        <option value="COMPLETED">Завершено</option>
+                        <option value="ON_HOLD">Отложено</option>
+                        <option value="DROPPED">Брошено</option>
+                        <option value="PLAN_TO_READ">В планах</option>
+                    </select>
+                </label>
+                <label>Ссылка на источник
+                    <input type="url" id="field-url" placeholder="https://...">
+                </label>
+            </div>
+            <div class="modal-actions">
+                <button type="button" class="btn" id="btn-cancel-modal">Отмена</button>
+                <button type="submit" class="btn primary">Сохранить</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- ====== МОДАЛЬНОЕ ОКНО: КАРТОЧКА ТАЙТЛА (история + заметки) ====== -->
+<div class="modal hidden" id="modal-details">
+    <div class="modal-backdrop"></div>
+    <div class="modal-box wide">
+        <div class="details-header">
+            <h2 id="details-title">—</h2>
+            <button class="btn" id="btn-close-details">✕</button>
+        </div>
+        <p id="details-meta" class="hint"></p>
+
+        <h3>История прогресса</h3>
+        <ul id="details-history" class="history-list"></ul>
+
+        <h3>Заметки и рецензии</h3>
+        <form id="note-form" class="note-form">
+            <input type="text" id="note-input" placeholder="Напишите заметку или рецензию..." required>
+            <button type="submit" class="btn primary">Добавить</button>
+        </form>
+        <ul id="details-notes" class="notes-list"></ul>
+    </div>
+</div>
+
+<div id="toast" class="toast hidden"></div>
+
+<script src="/js/app.js"></script>
 </body>
 </html>
