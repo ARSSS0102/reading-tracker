@@ -31,6 +31,9 @@ public class Title {
     @Column(name = "source_url")
     private String sourceUrl;
 
+    @Column(name = "cover_url", length = 500)
+    private String coverUrl;
+
     @Column(name = "total_chapters")
     private Integer totalChapters = 0;
 
@@ -108,6 +111,9 @@ public class Title {
 
     public String getSourceUrl() { return sourceUrl; }
     public void setSourceUrl(String sourceUrl) { this.sourceUrl = sourceUrl; }
+
+    public String getCoverUrl() { return coverUrl; }
+    public void setCoverUrl(String coverUrl) { this.coverUrl = coverUrl; }
 
     public Integer getTotalChapters() { return totalChapters; }
     public void setTotalChapters(Integer totalChapters) { this.totalChapters = totalChapters; }

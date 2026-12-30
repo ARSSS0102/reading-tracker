@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600" width="400" height="600">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#050505"/>
+      <stop offset="0.6" stop-color="#1c0a0a"/>
+      <stop offset="1" stop-color="#450a0a"/>
+    </linearGradient>
+    <radialGradient id="energy" cx="0.5" cy="0.42" r="0.5">
+      <stop offset="0" stop-color="#ef4444" stop-opacity="0.8"/>
+      <stop offset="0.5" stop-color="#991b1b" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#000000" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000000" stop-opacity="0.96"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="600" fill="url(#bg)"/>
+  <ellipse cx="200" cy="250" rx="180" ry="210" fill="url(#energy)"/>
+  <!-- cursed energy swirls -->
+  <g fill="none" stroke-linecap="round">
+    <path d="M60 330 Q120 180 250 170 Q340 165 340 250" stroke="#ef4444" stroke-width="8" opacity="0.7"/>
+    <path d="M90 400 Q140 240 270 230 Q320 228 320 290" stroke="#dc2626" stroke-width="5" opacity="0.55"/>
+    <path d="M50 260 Q130 120 270 120" stroke="#7f1d1d" stroke-width="4" opacity="0.6"/>
+    <path d="M140 470 Q260 420 350 330" stroke="#ef4444" stroke-width="4" opacity="0.45"/>
+  </g>
+  <!-- hero silhouette -->
+  <g fill="#0a0a0a">
+    <circle cx="200" cy="262" r="36"/>
+    <path d="M146 480 L158 330 Q178 298 200 298 Q222 298 242 330 L254 480 Z"/>
+    <path d="M158 330 L112 390 L124 404 L172 352 Z"/>
+    <path d="M242 330 L290 280 L304 292 L250 356 Z"/>
+  </g>
+  <!-- hair spikes -->
+  <path d="M166 240 L172 208 L184 228 L192 198 L202 226 L214 196 L222 228 L234 212 L236 244 Z" fill="#0a0a0a"/>
+  <!-- red eyes -->
+  <ellipse cx="186" cy="266" rx="5" ry="3" fill="#ef4444"/>
+  <ellipse cx="214" cy="266" rx="5" ry="3" fill="#ef4444"/>
+  <!-- red slash -->
+  <path d="M100 330 Q200 260 320 300" fill="none" stroke="#f87171" stroke-width="3" opacity="0.8"/>
+  <g fill="#fca5a5">
+    <circle cx="90" cy="180" r="2.5" opacity="0.8"/>
+    <circle cx="310" cy="160" r="2" opacity="0.7"/>
+    <circle cx="330" cy="210" r="1.6" opacity="0.6"/>
+    <circle cx="70" cy="240" r="1.6" opacity="0.5"/>
+  </g>
+  <rect y="400" width="400" height="200" fill="url(#fade)"/>
+  <text x="200" y="524" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-weight="800" font-size="30" fill="#fee2e2" letter-spacing="1.5">МАГИЧЕСКАЯ</text>
+  <text x="200" y="560" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-weight="800" font-size="30" fill="#f87171" letter-spacing="4">БИТВА</text>
+  <text x="200" y="585" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#94a3b8" letter-spacing="2">МАНГА · ЭКШЕН</text>
+</svg>

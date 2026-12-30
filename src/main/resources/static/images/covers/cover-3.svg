@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600" width="400" height="600">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0a0505"/>
+      <stop offset="0.55" stop-color="#3b0a0a"/>
+      <stop offset="1" stop-color="#7f1d1d"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.4" r="0.55">
+      <stop offset="0" stop-color="#f87171" stop-opacity="0.75"/>
+      <stop offset="0.5" stop-color="#b91c1c" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#000000" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000000" stop-opacity="0.96"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="600" fill="url(#bg)"/>
+  <ellipse cx="200" cy="240" rx="190" ry="220" fill="url(#glow)"/>
+  <!-- flames -->
+  <g opacity="0.55">
+    <path d="M40 470 Q60 380 85 430 Q100 360 120 450 Q110 490 90 470 Z" fill="#ef4444"/>
+    <path d="M280 470 Q300 370 325 430 Q345 350 365 450 Q355 490 330 470 Z" fill="#ef4444"/>
+    <path d="M150 480 Q165 420 180 460 Q190 420 200 470 Q210 420 225 460 Q240 420 250 480 Z" fill="#f97316" opacity="0.6"/>
+  </g>
+  <!-- throne -->
+  <g fill="#050203">
+    <rect x="120" y="130" width="160" height="360" rx="10"/>
+    <polygon points="120,130 150,80 170,130"/>
+    <polygon points="230,130 250,80 280,130"/>
+    <polygon points="185,130 200,50 215,130"/>
+  </g>
+  <!-- overlord figure -->
+  <g>
+    <ellipse cx="200" cy="300" rx="46" ry="52" fill="#0b0b0b"/>
+    <path d="M150 490 Q155 370 200 360 Q245 370 250 490 Z" fill="#0b0b0b"/>
+    <path d="M150 490 Q145 420 160 390 L170 490 Z" fill="#7f1d1d" opacity="0.7"/>
+    <path d="M250 490 Q255 420 240 390 L230 490 Z" fill="#7f1d1d" opacity="0.7"/>
+    <!-- crown -->
+    <polygon points="170,258 180,232 190,250 200,222 210,250 220,232 230,258" fill="#fbbf24"/>
+    <!-- eyes -->
+    <ellipse cx="184" cy="296" rx="7" ry="4" fill="#ef4444"/>
+    <ellipse cx="216" cy="296" rx="7" ry="4" fill="#ef4444"/>
+    <ellipse cx="184" cy="296" rx="14" ry="9" fill="#ef4444" opacity="0.3"/>
+    <ellipse cx="216" cy="296" rx="14" ry="9" fill="#ef4444" opacity="0.3"/>
+    <path d="M188 322 L200 332 L212 322 L200 340 Z" fill="#fbbf24" opacity="0.8"/>
+  </g>
+  <!-- gold trim -->
+  <rect x="140" y="378" width="120" height="8" rx="4" fill="#b45309"/>
+  <circle cx="200" cy="382" r="10" fill="#fbbf24"/>
+  <rect y="400" width="400" height="200" fill="url(#fade)"/>
+  <text x="200" y="535" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-weight="700" font-size="52" fill="#fecaca" letter-spacing="6">OVERLORD</text>
+  <text x="200" y="566" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#fca5a5" letter-spacing="3">ВЕБ-НОВЕЛЛА · ИСЕКАЙ</text>
+</svg>

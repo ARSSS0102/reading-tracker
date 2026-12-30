@@ -54,6 +54,7 @@ public class TitleService {
         title.setType(details.getType());
         title.setGenre(details.getGenre());
         title.setSourceUrl(details.getSourceUrl());
+        title.setCoverUrl(details.getCoverUrl());
         title.setTotalChapters(details.getTotalChapters());
         title.setRating(details.getRating());
 

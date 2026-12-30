@@ -117,32 +117,44 @@ function renderTitles(titles) {
         const current = t.currentChapter || 0;
         const pct = total > 0 ? Math.min(100, Math.round((current / total) * 1000) / 10) : 0;
 
+        const coverHtml = t.coverUrl
+            ? `<img class="title-cover" src="${escapeHtml(t.coverUrl)}" alt="Обложка «${escapeHtml(t.name)}»" loading="lazy"
+                   onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">`
+            : "";
+        const fallbackHtml = `<div class="cover-fallback" ${t.coverUrl ? 'style="display:none"' : ""}>${escapeHtml((t.name || "?").charAt(0).toUpperCase())}</div>`;
+
         const card = document.createElement("div");
         card.className = "title-card";
         card.innerHTML = `
-            <div class="title-card-top">
-                <div>
-                    <h3>${escapeHtml(t.name)}</h3>
-                    <div class="title-meta">
-                        ${escapeHtml(t.author || "Автор не указан")} · ${TYPE_LABELS[t.type] || t.type}
-                        ${t.genre ? " · " + escapeHtml(t.genre) : ""}
-                        ${t.rating ? " · ★ " + t.rating + "/10" : ""}
+            <div class="cover-wrap">
+                ${coverHtml}
+                ${fallbackHtml}
+            </div>
+            <div class="title-content">
+                <div class="title-card-top">
+                    <div>
+                        <h3>${escapeHtml(t.name)}</h3>
+                        <div class="title-meta">
+                            ${escapeHtml(t.author || "Автор не указан")} · ${TYPE_LABELS[t.type] || t.type}
+                            ${t.genre ? " · " + escapeHtml(t.genre) : ""}
+                            ${t.rating ? " · ★ " + t.rating + "/10" : ""}
+                        </div>
                     </div>
+                    <span class="badge ${t.status}">${STATUS_LABELS[t.status] || t.status}</span>
                 </div>
-                <span class="badge ${t.status}">${STATUS_LABELS[t.status] || t.status}</span>
-            </div>
-            <div>
-                <div class="progress-label">
-                    <span>Глава ${current}${total > 0 ? " из " + total : ""}</span>
-                    <span>${pct}%</span>
+                <div>
+                    <div class="progress-label">
+                        <span>Глава ${current}${total > 0 ? " из " + total : ""}</span>
+                        <span>${pct}%</span>
+                    </div>
+                    <div class="progress-wrap"><div class="progress-bar" style="width:${pct}%"></div></div>
                 </div>
-                <div class="progress-wrap"><div class="progress-bar" style="width:${pct}%"></div></div>
-            </div>
-            <div class="card-actions">
-                <button class="btn primary small" data-action="plus" data-id="${t.id}">+1 глава</button>
-                <button class="btn small" data-action="edit" data-id="${t.id}">Изменить</button>
-                <button class="btn small" data-action="details" data-id="${t.id}">История и заметки</button>
-                <button class="btn danger small" data-action="delete" data-id="${t.id}">Удалить</button>
+                <div class="card-actions">
+                    <button class="btn primary small" data-action="plus" data-id="${t.id}">+1 глава</button>
+                    <button class="btn small" data-action="edit" data-id="${t.id}">Изменить</button>
+                    <button class="btn small" data-action="details" data-id="${t.id}">История и заметки</button>
+                    <button class="btn danger small" data-action="delete" data-id="${t.id}">Удалить</button>
+                </div>
             </div>
         `;
         list.appendChild(card);
@@ -201,6 +213,7 @@ async function openEditModal(id) {
     document.getElementById("field-rating").value = t.rating || 0;
     document.getElementById("field-status").value = t.status || "READING";
     document.getElementById("field-url").value = t.sourceUrl || "";
+    document.getElementById("field-cover").value = t.coverUrl || "";
     document.getElementById("modal-title-heading").textContent = "Редактировать тайтл";
     modalTitle.classList.remove("hidden");
 }
@@ -221,7 +234,8 @@ document.getElementById("title-form").addEventListener("submit", async (e) => {
         currentChapter: Number(document.getElementById("field-chapter").value) || 0,
         rating: Number(document.getElementById("field-rating").value) || 0,
         status: document.getElementById("field-status").value,
-        sourceUrl: document.getElementById("field-url").value.trim() || null
+        sourceUrl: document.getElementById("field-url").value.trim() || null,
+        coverUrl: document.getElementById("field-cover").value.trim() || null
     };
 
     try {
@@ -262,6 +276,14 @@ async function openDetailsModal(id) {
     document.getElementById("details-title").textContent = t.name;
     document.getElementById("details-meta").textContent =
         `${TYPE_LABELS[t.type] || t.type} · ${t.author || "Автор не указан"} · Прогресс: глава ${t.currentChapter || 0} из ${t.totalChapters || "?"}`;
+    const detailsCover = document.getElementById("details-cover");
+    if (t.coverUrl) {
+        detailsCover.src = t.coverUrl;
+        detailsCover.classList.remove("hidden");
+    } else {
+        detailsCover.classList.add("hidden");
+        detailsCover.removeAttribute("src");
+    }
     await loadDetailsData();
     modalDetails.classList.remove("hidden");
 }

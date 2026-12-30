@@ -134,6 +134,9 @@
                     <input type="url" id="field-url" placeholder="https://...">
                 </label>
             </div>
+            <label>Обложка (ссылка на изображение)
+                <input type="text" id="field-cover" placeholder="/images/covers/cover-1.svg или https://...">
+            </label>
             <div class="modal-actions">
                 <button type="button" class="btn" id="btn-cancel-modal">Отмена</button>
                 <button type="submit" class="btn primary">Сохранить</button>
@@ -150,7 +153,10 @@
             <h2 id="details-title">—</h2>
             <button class="btn" id="btn-close-details">✕</button>
         </div>
-        <p id="details-meta" class="hint"></p>
+        <div class="details-top">
+            <img id="details-cover" class="details-cover hidden" alt="Обложка">
+            <p id="details-meta" class="hint"></p>
+        </div>
 
         <h3>История прогресса</h3>
         <ul id="details-history" class="history-list"></ul>
